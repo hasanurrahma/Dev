@@ -1,0 +1,91 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.4rem;
+}
+
+.group {
+  padding: 1.6rem 1.6rem 1.8rem;
+}
+.group:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.index {
+  color: var(--accent);
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+
+.title {
+  font-size: 1.12rem;
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: 1.05rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.name :global(svg) {
+  color: var(--accent);
+}
+
+.pct {
+  font-size: 0.8rem;
+  color: var(--text-mute);
+}
+
+.bar {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* animate fill to target width once the card reveals */
+:global(.is-visible) .fill {
+  width: calc(var(--target, 0) * 1%);
+}
+
+.skill {
+  display: block;
+}
